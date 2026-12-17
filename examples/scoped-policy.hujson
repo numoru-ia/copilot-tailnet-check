@@ -1,0 +1,28 @@
+// Fictitious tailnet of "Acme Ficticia". Copilot cloud agent sessions join with a
+// tagged, ephemeral auth key and reach only the package registry and staging.
+{
+	"tagOwners": {
+		"tag:copilot-agent": ["group:platform"],
+		"tag:registry":      ["group:platform"],
+		"tag:staging":       ["group:platform"],
+		"tag:prod":          ["group:platform"],
+	},
+	"groups": {
+		"group:platform": ["admin@acme-ficticia.example"],
+	},
+	"grants": [
+		// People keep their access.
+		{"src": ["autogroup:member"], "dst": ["tag:staging", "tag:registry"], "ip": ["*"]},
+		{"src": ["group:platform"], "dst": ["tag:prod"], "ip": ["tcp:22", "tcp:443"]},
+		// The agent: two destinations, named ports only.
+		{"src": ["tag:copilot-agent"], "dst": ["tag:registry"], "ip": ["tcp:443"]},
+		{"src": ["tag:copilot-agent"], "dst": ["tag:staging"], "ip": ["tcp:443", "tcp:5432"]},
+	],
+	"tests": [
+		{
+			"src":    "tag:copilot-agent",
+			"accept": ["tag:registry:443", "tag:staging:5432"],
+			"deny":   ["tag:prod:443", "tag:prod:22", "tag:staging:22"],
+		},
+	],
+}

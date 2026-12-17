@@ -1,0 +1,15 @@
+// Fictitious tailnet. This is the shape of the default policy Tailscale creates:
+// one rule that lets every device reach every other device.
+{
+	"acls": [
+		{"action": "accept", "src": ["*"], "dst": ["*:*"]},
+	],
+	"ssh": [
+		{
+			"action": "check",
+			"src":    ["autogroup:member"],
+			"dst":    ["autogroup:self"],
+			"users":  ["autogroup:nonroot", "root"],
+		},
+	],
+}

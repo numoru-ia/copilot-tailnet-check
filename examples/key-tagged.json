@@ -1,0 +1,6 @@
+{
+  "id": "kFict0002CNTRL",
+  "created": "2026-12-17T16:00:00Z",
+  "expires": "2027-03-17T16:00:00Z",
+  "capabilities": {"devices": {"create": {"reusable": true, "ephemeral": true, "preauthorized": true, "tags": ["tag:copilot-agent"]}}}
+}

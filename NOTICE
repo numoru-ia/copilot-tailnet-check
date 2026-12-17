@@ -1,0 +1,8 @@
+Copilot Tailnet Check
+Copyright 2026 Numoru
+
+This product includes software developed by Numoru (https://numoru.com).
+Everything under examples/ is fictitious and contains no customer data or credentials.
+The key metadata format follows the Key struct of the Tailscale Go client
+(github.com/tailscale/tailscale, client/tailscale/keys.go), read on 2026-12-17.
+This project is not affiliated with, endorsed by or sponsored by GitHub or Tailscale.
